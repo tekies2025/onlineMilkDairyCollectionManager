@@ -1,0 +1,57 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.sql.*"%>
+<%@ page import="com.dairy.util.DBConnection"%>
+<%
+	if (session.getAttribute("role") == null || !"buyer".equals(session.getAttribute("role"))) {
+		response.sendRedirect("buyerLogin.jsp");
+		return;
+	}
+	String buyerId = (String) session.getAttribute("buyerId");
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Bills</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	<div class="navbar">
+		<span class="brand">🥛 Dairy Manager</span>
+		<div class="nav-right">
+		<a href="buyerDashboard.jsp">&larr; Dashboard</a>
+		</div>
+	</div>
+	<div class="container" style="max-width:900px;">
+		<h2>My Bills</h2>
+		<table>
+			<tr>
+				<th>From Date</th><th>To Date</th><th>Total Amount</th><th>Status</th>
+			</tr>
+			<%
+				Connection con = null;
+				try {
+					con = DBConnection.getConnection();
+					PreparedStatement ps = con.prepareStatement("SELECT * FROM bill WHERE type='Buyer' AND ref_id=? ORDER BY id DESC");
+					ps.setString(1, buyerId);
+					ResultSet rs = ps.executeQuery();
+					while (rs.next()) {
+			%>
+			<tr>
+				<td><%= rs.getDate("from_date") %></td>
+				<td><%= rs.getDate("to_date") %></td>
+				<td>Rs.<%= rs.getDouble("total_amount") %></td>
+				<td><%= rs.getString("status") %></td>
+			</tr>
+			<%
+					}
+				} catch (Exception e) {
+					e.printStackTrace();
+				} finally {
+					if (con != null) con.close();
+				}
+			%>
+		</table>
+	</div>
+</body>
+</html>

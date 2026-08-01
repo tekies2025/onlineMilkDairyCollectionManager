@@ -1,0 +1,272 @@
+/* ===========================================================
+   Online Milk Collection Dairy Manager - Stylesheet
+   =========================================================== */
+
+:root {
+	--primary: #2f7a4f;
+	--primary-dark: #235c3b;
+	--primary-light: #eaf5ee;
+	--accent: #f2a541;
+	--danger: #d9534f;
+	--text: #26332b;
+	--muted: #6b7c72;
+	--bg: #f3f7f4;
+	--card-bg: #ffffff;
+	--radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+	font-family: 'Segoe UI', 'Poppins', Arial, sans-serif;
+	background: linear-gradient(135deg, #eef6f0 0%, #f7fbf3 100%);
+	margin: 0;
+	padding: 0;
+	color: var(--text);
+	min-height: 100vh;
+}
+
+.container {
+	max-width: 720px;
+	margin: 48px auto;
+	background: var(--card-bg);
+	padding: 32px 36px;
+	border-radius: var(--radius);
+	box-shadow: 0 10px 30px rgba(47, 122, 79, 0.12);
+}
+
+h1, h2, h3 {
+	color: var(--primary-dark);
+	margin-top: 0;
+	font-weight: 700;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 22px; border-bottom: 2px solid var(--primary-light); padding-bottom: 10px; }
+
+p { color: var(--muted); line-height: 1.5; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+	background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+	padding: 16px 28px;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.navbar .brand {
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.3px;
+}
+.navbar a {
+	color: #fff;
+	text-decoration: none;
+	margin-left: 20px;
+	font-weight: 600;
+	opacity: 0.95;
+	transition: opacity 0.15s ease;
+}
+.navbar a:hover { opacity: 1; text-decoration: underline; }
+.navbar .nav-right { display: flex; align-items: center; }
+
+/* ---------- Forms ---------- */
+label {
+	display: block;
+	margin-top: 14px;
+	font-weight: 600;
+	color: var(--text);
+	font-size: 14px;
+}
+input[type=text], input[type=password], input[type=date], input[type=number], select {
+	width: 100%;
+	padding: 11px 12px;
+	margin-top: 6px;
+	box-sizing: border-box;
+	border: 1.5px solid #dfe8e2;
+	border-radius: 8px;
+	font-size: 14.5px;
+	background: #fbfdfb;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus, select:focus {
+	outline: none;
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(47, 122, 79, 0.15);
+	background: #fff;
+}
+input[readonly] {
+	background: #f0f3f1;
+	color: var(--muted);
+}
+
+button, input[type=submit] {
+	margin-top: 22px;
+	background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+	color: #fff;
+	border: none;
+	padding: 12px 22px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.2px;
+	box-shadow: 0 4px 12px rgba(47, 122, 79, 0.25);
+	transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+button:hover, input[type=submit]:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px rgba(47, 122, 79, 0.32);
+}
+button.secondary, input[type=submit].secondary, a.btn-secondary {
+	background: #fff;
+	color: var(--primary-dark);
+	border: 1.5px solid var(--primary);
+	box-shadow: none;
+}
+
+a.btn {
+	display: inline-block;
+	text-decoration: none;
+	background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+	color: #fff;
+	padding: 12px 22px;
+	border-radius: 8px;
+	font-weight: 600;
+	margin-top: 22px;
+	box-shadow: 0 4px 12px rgba(47, 122, 79, 0.25);
+}
+a.btn:hover { transform: translateY(-1px); }
+a.btn.outline {
+	background: #fff;
+	color: var(--primary-dark);
+	border: 1.5px solid var(--primary);
+	box-shadow: none;
+}
+
+/* ---------- Tables ---------- */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 18px;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+table th, table td {
+	padding: 11px 12px;
+	text-align: left;
+	border-bottom: 1px solid #eef2ef;
+	font-size: 14px;
+}
+table th {
+	background-color: var(--primary);
+	color: #fff;
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: 12px;
+	letter-spacing: 0.4px;
+}
+table tr:nth-child(even) { background-color: #f7faf7; }
+table tr:hover { background-color: var(--primary-light); }
+table td a { color: var(--danger); font-weight: 600; text-decoration: none; }
+table td a:hover { text-decoration: underline; }
+
+/* ---------- Messages ---------- */
+.msg {
+	background-color: #e6f4ea;
+	border-left: 4px solid var(--primary);
+	color: #1c5c33;
+	padding: 14px 16px;
+	border-radius: 8px;
+	margin-top: 18px;
+	font-size: 14.5px;
+}
+.error {
+	background-color: #fdecea;
+	border-left: 4px solid var(--danger);
+	color: #a1272e;
+	padding: 14px 16px;
+	border-radius: 8px;
+	margin-top: 18px;
+	font-size: 14.5px;
+}
+
+/* ---------- Dashboard cards ---------- */
+.card-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-top: 20px;
+}
+.card {
+	background: linear-gradient(145deg, #ffffff, var(--primary-light));
+	border-radius: var(--radius);
+	padding: 20px 22px;
+	flex: 1;
+	min-width: 160px;
+	text-align: center;
+	box-shadow: 0 4px 14px rgba(47, 122, 79, 0.10);
+	border: 1px solid #e4f0e8;
+}
+.card h3 {
+	margin: 0;
+	font-size: 24px;
+	color: var(--primary-dark);
+}
+.card p {
+	margin: 6px 0 0;
+	font-size: 13px;
+	color: var(--muted);
+}
+
+/* ---------- Menu list (dashboard links) ---------- */
+.menu-list a {
+	display: flex;
+	align-items: center;
+	background: var(--primary-light);
+	padding: 14px 18px;
+	margin-top: 12px;
+	border-radius: 10px;
+	text-decoration: none;
+	color: var(--primary-dark);
+	font-weight: 600;
+	font-size: 15px;
+	border: 1px solid transparent;
+	transition: all 0.15s ease;
+}
+.menu-list a:hover {
+	background: #fff;
+	border-color: var(--primary);
+	transform: translateX(3px);
+}
+
+/* ---------- Home / landing page ---------- */
+.landing {
+	text-align: center;
+}
+.landing .subtitle {
+	color: var(--muted);
+	margin-bottom: 10px;
+}
+
+/* ---------- Misc ---------- */
+hr {
+	border: none;
+	border-top: 1px dashed #d9e5dd;
+	margin: 26px 0;
+}
+.helper-text {
+	font-size: 13px;
+	color: var(--muted);
+	margin-top: -6px;
+}
+
+/* ---------- Print styles (used by PDF/print report page) ---------- */
+@media print {
+	.navbar, .no-print { display: none !important; }
+	body { background: #fff; }
+	.container { box-shadow: none; margin: 0; max-width: 100%; }
+}

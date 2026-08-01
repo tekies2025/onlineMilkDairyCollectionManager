@@ -1,0 +1,5 @@
+build/
+.settings/
+.metadata/
+*.class
+WebContent/WEB-INF/lib/*.jar
