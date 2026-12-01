@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.dairy.util.HtmlUtil"%>
 <%
 	if (session.getAttribute("role") == null || !"admin".equals(session.getAttribute("role"))) {
 		response.sendRedirect("adminLogin.jsp");
@@ -22,12 +23,17 @@
 	<div class="container">
 		<h2>Generate Seller (Farmer) Bill</h2>
 
+		<% if (request.getAttribute("error") != null) { %>
+			<div class="error"><%= HtmlUtil.escapeHtml((String) request.getAttribute("error")) %></div>
+		<% } %>
 		<% if (request.getAttribute("message") != null) { %>
 			<div class="msg">
-				<%= request.getAttribute("message") %><br>
-				Farmer ID: <%= request.getAttribute("farmerId") %><br>
-				Period: <%= request.getAttribute("fromDate") %> to <%= request.getAttribute("toDate") %><br>
-				<b>Total Amount: Rs. <%= request.getAttribute("totalAmount") %></b>
+				<%= HtmlUtil.escapeHtml((String) request.getAttribute("message")) %><br>
+				<% if (request.getAttribute("farmerId") != null && request.getAttribute("totalAmount") != null) { %>
+					Farmer ID: <%= HtmlUtil.escapeHtml((String) request.getAttribute("farmerId")) %><br>
+					Period: <%= HtmlUtil.escapeHtml((String) request.getAttribute("fromDate")) %> to <%= HtmlUtil.escapeHtml((String) request.getAttribute("toDate")) %><br>
+					<b>Total Amount: Rs. <%= request.getAttribute("totalAmount") %></b>
+				<% } %>
 			</div>
 		<% } %>
 

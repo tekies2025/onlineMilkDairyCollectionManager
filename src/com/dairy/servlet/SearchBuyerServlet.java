@@ -22,6 +22,15 @@ public class SearchBuyerServlet extends HttpServlet {
 
 		String buyerId = request.getParameter("buyerId");
 
+		if (buyerId == null || buyerId.trim().isEmpty()) {
+			request.setAttribute("found", "no");
+			request.setAttribute("searchedId", "");
+			request.getRequestDispatcher("milkSaleEntry.jsp").forward(request, response);
+			return;
+		}
+
+		buyerId = buyerId.trim();
+
 		try (Connection con = DBConnection.getConnection()) {
 			PreparedStatement ps = con.prepareStatement("SELECT * FROM buyer WHERE buyer_id=?");
 			ps.setString(1, buyerId);
@@ -37,6 +46,9 @@ public class SearchBuyerServlet extends HttpServlet {
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
+			request.setAttribute("found", "no");
+			request.setAttribute("searchedId", buyerId);
+			request.setAttribute("message", "An error occurred while searching for the buyer.");
 		}
 
 		request.getRequestDispatcher("milkSaleEntry.jsp").forward(request, response);

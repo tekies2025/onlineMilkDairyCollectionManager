@@ -1,9 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.dairy.util.HtmlUtil"%>
 <%
 	if (session.getAttribute("role") == null || !"admin".equals(session.getAttribute("role"))) {
 		response.sendRedirect("adminLogin.jsp");
 		return;
 	}
+	String username = (String) session.getAttribute("username");
 %>
 <!DOCTYPE html>
 <html>
@@ -17,12 +19,12 @@
 		<span class="brand">🥛 Dairy Manager</span>
 		<div class="nav-right">
 		<a href="adminDashboard.jsp">Dashboard</a>
-		<a href="LogoutServlet">Logout (<%= session.getAttribute("username") %>)</a>
+		<a href="LogoutServlet">Logout (<%= HtmlUtil.escapeHtml(username) %>)</a>
 		</div>
 	</div>
 	<div class="container">
 		<h1>Admin Dashboard</h1>
-		<p>Welcome, <%= session.getAttribute("username") %>. Manage your dairy operations below.</p>
+		<p>Welcome, <%= HtmlUtil.escapeHtml(username) %>. Manage your dairy operations below.</p>
 		<div class="menu-list">
 			<a href="addFarmer.jsp">Add Milk Seller (Farmer)</a>
 			<a href="addBuyer.jsp">Add Milk Buyer (Customer)</a>

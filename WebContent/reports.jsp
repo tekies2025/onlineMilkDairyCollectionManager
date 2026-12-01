@@ -5,6 +5,10 @@
 		response.sendRedirect("adminLogin.jsp");
 		return;
 	}
+	if (request.getAttribute("totalCollection") == null) {
+		response.sendRedirect("ReportServlet");
+		return;
+	}
 %>
 <!DOCTYPE html>
 <html>

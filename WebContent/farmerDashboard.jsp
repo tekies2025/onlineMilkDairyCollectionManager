@@ -1,9 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.dairy.util.HtmlUtil"%>
 <%
 	if (session.getAttribute("role") == null || !"farmer".equals(session.getAttribute("role"))) {
 		response.sendRedirect("farmerLogin.jsp");
 		return;
 	}
+	String farmerName = (String) session.getAttribute("farmerName");
+	String farmerId = (String) session.getAttribute("farmerId");
 %>
 <!DOCTYPE html>
 <html>
@@ -21,8 +24,8 @@
 		</div>
 	</div>
 	<div class="container">
-		<h1>Welcome, <%= session.getAttribute("farmerName") %></h1>
-		<p>Farmer ID: <%= session.getAttribute("farmerId") %></p>
+		<h1>Welcome, <%= HtmlUtil.escapeHtml(farmerName) %></h1>
+		<p>Farmer ID: <%= HtmlUtil.escapeHtml(farmerId) %></p>
 		<div class="menu-list">
 			<a href="viewSellDetails.jsp">View My Sell Details</a>
 			<a href="farmerBills.jsp">View My Bills</a>

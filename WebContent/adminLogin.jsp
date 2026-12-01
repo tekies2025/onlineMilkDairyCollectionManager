@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.dairy.util.HtmlUtil"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -10,13 +11,13 @@
 	<div class="container">
 		<h2>Admin Login</h2>
 		<% if (request.getAttribute("error") != null) { %>
-			<div class="error"><%= request.getAttribute("error") %></div>
+			<div class="error"><%= HtmlUtil.escapeHtml((String) request.getAttribute("error")) %></div>
 		<% } %>
 		<form action="AdminLoginServlet" method="post">
 			<label>Username</label>
-			<input type="text" name="username" required>
+			<input type="text" name="username" required autocomplete="username">
 			<label>Password</label>
-			<input type="password" name="password" required>
+			<input type="password" name="password" required autocomplete="current-password">
 			<input type="submit" value="Login">
 		</form>
 		<p style="margin-top:15px;"><a href="index.jsp">&larr; Back to Home</a></p>

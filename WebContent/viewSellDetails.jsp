@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.sql.*"%>
 <%@ page import="com.dairy.util.DBConnection"%>
+<%@ page import="com.dairy.util.HtmlUtil"%>
 <%
 	if (session.getAttribute("role") == null || !"farmer".equals(session.getAttribute("role"))) {
 		response.sendRedirect("farmerLogin.jsp");
@@ -29,18 +30,17 @@
 				<th>Date</th><th>Shift</th><th>Milk Type</th><th>Fat</th><th>SNF</th><th>Qty (L)</th><th>Rate</th><th>Amount</th>
 			</tr>
 			<%
-				Connection con = null;
-				try {
-					con = DBConnection.getConnection();
-					PreparedStatement ps = con.prepareStatement("SELECT * FROM milk_collection WHERE farmer_id=? ORDER BY entry_date DESC");
-					ps.setString(1, farmerId);
-					ResultSet rs = ps.executeQuery();
-					while (rs.next()) {
+				try (Connection con = DBConnection.getConnection();
+					 PreparedStatement ps = (con != null) ? con.prepareStatement("SELECT * FROM milk_collection WHERE farmer_id=? ORDER BY entry_date DESC") : null) {
+					if (ps != null) {
+						ps.setString(1, farmerId);
+						try (ResultSet rs = ps.executeQuery()) {
+							while (rs.next()) {
 			%>
 			<tr>
 				<td><%= rs.getDate("entry_date") %></td>
-				<td><%= rs.getString("shift") %></td>
-				<td><%= rs.getString("milk_type") %></td>
+				<td><%= HtmlUtil.escapeHtml(rs.getString("shift")) %></td>
+				<td><%= HtmlUtil.escapeHtml(rs.getString("milk_type")) %></td>
 				<td><%= rs.getDouble("fat") %></td>
 				<td><% double snfVal = rs.getDouble("snf"); %><%= rs.wasNull() ? "-" : snfVal %></td>
 				<td><%= rs.getDouble("quantity") %></td>
@@ -48,11 +48,11 @@
 				<td>Rs.<%= rs.getDouble("amount") %></td>
 			</tr>
 			<%
+							}
+						}
 					}
 				} catch (Exception e) {
 					e.printStackTrace();
-				} finally {
-					if (con != null) con.close();
 				}
 			%>
 		</table>

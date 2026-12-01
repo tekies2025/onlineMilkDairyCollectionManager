@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.sql.*"%>
 <%@ page import="com.dairy.util.DBConnection"%>
+<%@ page import="com.dairy.util.HtmlUtil"%>
 <%
 	if (session.getAttribute("role") == null || !"farmer".equals(session.getAttribute("role"))) {
 		response.sendRedirect("farmerLogin.jsp");
@@ -29,26 +30,25 @@
 				<th>From Date</th><th>To Date</th><th>Total Amount</th><th>Status</th>
 			</tr>
 			<%
-				Connection con = null;
-				try {
-					con = DBConnection.getConnection();
-					PreparedStatement ps = con.prepareStatement("SELECT * FROM bill WHERE type='Seller' AND ref_id=? ORDER BY id DESC");
-					ps.setString(1, farmerId);
-					ResultSet rs = ps.executeQuery();
-					while (rs.next()) {
+				try (Connection con = DBConnection.getConnection();
+					 PreparedStatement ps = (con != null) ? con.prepareStatement("SELECT * FROM bill WHERE type='Seller' AND ref_id=? ORDER BY id DESC") : null) {
+					if (ps != null) {
+						ps.setString(1, farmerId);
+						try (ResultSet rs = ps.executeQuery()) {
+							while (rs.next()) {
 			%>
 			<tr>
 				<td><%= rs.getDate("from_date") %></td>
 				<td><%= rs.getDate("to_date") %></td>
 				<td>Rs.<%= rs.getDouble("total_amount") %></td>
-				<td><%= rs.getString("status") %></td>
+				<td><%= HtmlUtil.escapeHtml(rs.getString("status")) %></td>
 			</tr>
 			<%
+							}
+						}
 					}
 				} catch (Exception e) {
 					e.printStackTrace();
-				} finally {
-					if (con != null) con.close();
 				}
 			%>
 		</table>

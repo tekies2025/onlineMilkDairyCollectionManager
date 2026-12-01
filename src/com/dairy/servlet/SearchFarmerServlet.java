@@ -22,6 +22,15 @@ public class SearchFarmerServlet extends HttpServlet {
 
 		String farmerId = request.getParameter("farmerId");
 
+		if (farmerId == null || farmerId.trim().isEmpty()) {
+			request.setAttribute("found", "no");
+			request.setAttribute("searchedId", "");
+			request.getRequestDispatcher("milkEntry.jsp").forward(request, response);
+			return;
+		}
+
+		farmerId = farmerId.trim();
+
 		try (Connection con = DBConnection.getConnection()) {
 			PreparedStatement ps = con.prepareStatement("SELECT * FROM farmer WHERE farmer_id=?");
 			ps.setString(1, farmerId);
@@ -37,6 +46,9 @@ public class SearchFarmerServlet extends HttpServlet {
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
+			request.setAttribute("found", "no");
+			request.setAttribute("searchedId", farmerId);
+			request.setAttribute("message", "An error occurred while searching for the farmer.");
 		}
 
 		request.getRequestDispatcher("milkEntry.jsp").forward(request, response);
